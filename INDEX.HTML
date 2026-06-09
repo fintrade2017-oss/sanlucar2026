@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanlúcar de Barrameda: Cuna del Brandy y la Manzanilla</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #D4AF37;
+            --secondary-color: #8B0000;
+            --accent-color: #2C5F2D;
+            --light-bg: #F9F6F0;
+            --text-dark: #333;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Lang Switcher Button */
+        .lang-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            border: 2px solid var(--primary-color);
+            color: var(--secondary-color);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        .lang-switcher:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1920x1080') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* History Section */
+        .history-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 100px 0;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+        }
+
+        .history-section h3 {
+            color: var(--secondary-color);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .history-section .lead {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .bodega-history {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .bodega-history h5 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .bodega-history p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Native Video Player Custom Styling */
+        .video-container {
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* YouTube Link Button Custom Style */
+        .btn-youtube-expand {
+            background-color: #FF0000;
+            color: white;
+            font-weight: 600;
+            border-radius: 30px;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 0, 0, 0.2);
+        }
+
+        .btn-youtube-expand:hover {
+            background-color: #CC0000;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        /* Stats Cards */
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Bodegas Section */
+        .bodega-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bodega-img {
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .bodega-content {
+            padding: 2.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bodega-title {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .bodega-link {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2.2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            margin-top: auto;
+            align-self: flex-start;
+        }
+
+        .bodega-link:hover {
+            background: #B8941F;
+            color: white;
+        }
+
+        .img-fluid {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        /* Map Section Custom */
+        .map-container {
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        /* Process Section */
+        .process-step {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .process-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* Footer Branding */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 4rem 0 3rem 0;
+        }
+
+        .footer-logo {
+            max-height: 60px;
+            width: auto;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.5));
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .history-section {
+                padding: 60px 0;
+            }
+            .bodega-history {
+                padding: 1rem;
+            }
+            .lang-switcher {
+                top: 10px;
+                right: 10px;
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="btn lang-switcher" id="langBtn" onclick="toggleLanguage()">
+        <i class="fas fa-language me-2"></i><span id="btnText">English</span>
+    </button>
+
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 data-es="Sanlúcar de Barrameda" data-en="Sanlucar de Barrameda">Sanlúcar de Barrameda</h1>
+                    <p class="lead" data-es="Cuna de la Manzanilla y el Brandy de Jerez" data-en="The Cradle of Manzanilla and Jerez Brandy">Cuna de la Manzanilla y el Brandy de Jerez</p>
+                    <p data-es="Donando tradición y maestría en cada barrica" data-en="Bestowing tradition and mastery in every single cask">Donando tradición y maestría en cada barrica</p>
+                    <a href="#stats" class="btn btn-lg btn-outline-light mt-4">
+                        <i class="fas fa-chevron-down"></i> <span data-es="Explorar" data-en="Explore">Explorar</span>
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <img src="images/palacioorleans.jpg" alt="Palacio Orleans Borbón" 
+                         class="img-fluid" style="max-height: 400px; object-fit: cover; border: 3px solid rgba(255,255,255,0.3);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section history-section">
+        <div class="container">
+            <h2 class="section-title position-relative d-inline-block" data-es="Historia y Tradición" data-en="History & Tradition">Historia y Tradición</h2>
+            <div class="row align-items-center g-5">
+                
+                <div class="col-lg-6">
+                    <h3 data-es="Sanlúcar en el Siglo XV" data-en="Sanlucar in the 15th Century">Sanlúcar en el Siglo XV</h3>
+                    <p class="lead" data-es="Un cruce de culturas que forjó la identidad de la tierra del Brandy y la Manzanilla." data-en="A crossroads of cultures that forged the identity of the land of Brandy and Manzanilla.">Un cruce de culturas que forjó la identidad de la tierra del Brandy y la Manzanilla.</p>
+                    
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><span data-es="Orígenes como puerto comercial" data-en="Origins as a commercial port">Orígenes como puerto comercial</span></li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><span data-es="Influencia musulmana y cristiana" data-en="Moorish and Christian influence">Influencia musulmana y cristiana</span></li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><span data-es="Base para las futuras bodegas" data-en="Foundation for future wineries">Base para las futuras bodegas</span></li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><span data-es="Comienzo de la tradición vitivinícola" data-en="Beginning of the winemaking tradition">Comienzo de la tradición vitivinícola</span></li>
+                    </ul>
+
+                    <div class="mb-4">
+                        <a href="https://www.youtube.com/watch?v=5nSrUr1LNyc&t=92s" target="_blank" class="btn btn-youtube-expand text-decoration-none">
+                            <i class="fab fa-youtube me-2"></i> <span data-es="Ampliar Información (Siglo XV)" data-en="Expand Historical Info (15th Century)">Ampliar Información (Siglo XV)</span>
+                        </a>
+                    </div>
+                    
+                    <a href="#bodegas" class="btn btn-primary btn-lg">
+                        <i class="fas fa-arrow-right me-2"></i><span data-es="Descubre las Bodegas" data-en="Discover the Wineries">Descubre las Bodegas</span>
+                    </a>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="p-3 bg-white rounded shadow-sm border mb-3 text-center">
+                        <h5 class="text-uppercase tracking-wider text-muted mb-1" style="font-size:0.8rem; font-weight:700;" data-es="Nuestra Propuesta Visual" data-en="Our Visual Proposal">Nuestra Propuesta Visual</h5>
+                        <p class="small text-muted m-0" data-es="Introducción experiencial al entorno de las bodegas" data-en="Experiential introduction to the winery environment">Introducción experiencial al entorno de las bodegas</p>
+                    </div>
+                    <div class="ratio ratio-16x9 video-container shadow">
+                        <video controls autoplay muted loop playsinline>
+                            <source src="video/intro.mp4" type="video/mp4">
+                            Tu navegador no soporta reproducción de video nativo. / Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="stats" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-es="El Corazón de Sanlúcar" data-en="The Heart of Sanlucar">El Corazón de Sanlúcar</h2>
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <h4 data-es="Bodegas Históricas" data-en="Historic Wineries">Bodegas Históricas</h4>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <div class="stat-number">25M</div>
+                        <h4 data-es="Litros Año" data-en="Liters Per Year">Litros Año</h4>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <h4 data-es="Denominaciones" data-en="Appellations">Denominaciones</h4>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <div class="stat-number">500</div>
+                        <h4 data-es="Años de Historia" data-en="Years of History">Años de Historia</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bodegas" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-es="Bodegas Destacadas" data-en="Featured Wineries">Bodegas Destacadas</h2>
+            <div class="row g-4">
+                
+                <div class="col-lg-6">
+                    <div class="bodega-card">
+                        <div class="bodega-img" style="background-image: url('images/fachadabodega.png');"></div>
+                        <div class="bodega-content">
+                            <h3 class="bodega-title" data-es="Infantes de Orleans-Borbón" data-en="Infantes de Orleans-Borbon">Infantes de Orleans-Borbón</h3>
+                            
+                            <div class="bodega-history">
+                                <h5 class="text-primary mb-2">
+                                    <i class="fas fa-history me-2"></i><span data-es="Vínculo Histórico y Arquitectónico" data-en="Historical & Architectural Bond">Vínculo Histórico y Arquitectónico</span>
+                                </h5>
+                                <p class="text-muted" data-es="Existe una vinculación histórica, arquitectónica y familiar absoluta con el Palacio de Orleans-Borbón. Ambos fueron fundados a mediados del siglo XIX por Antonio de Orleans (Duque de Montpensier) y la Infanta María Luisa Fernanda de Borbón tras establecer su residencia de verano en Sanlúcar en 1849." data-en="There is an absolute historical, architectural, and family connection with the Orleans-Borbon Palace. Both were founded in the mid-19th century by Anthony of Orleans (Duke of Montpensier) and the Infanta Luisa Fernanda of Bourbon after establishing their summer residence in Sanlucar in 1849.">
+                                    Existe una vinculación histórica, arquitectónica y familiar absoluta con el Palacio de Orleans-Borbón. Ambos fueron fundados a mediados del siglo XIX por Antonio de Orleans (Duque de Montpensier) y la Infanta María Luisa Fernanda de Borbón tras establecer su residencia de verano en Sanlúcar en 1849.
+                                </p>
+                            </div>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <img src="images/patiobodega.png" alt="Patios de la Bodega Orleans-Borbón" 
+                                         class="img-fluid w-100" style="height: 180px; object-fit: cover;">
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="mb-2" data-es="El Complejo y Bodega" data-en="The Complex & Winery">El Complejo y Bodega</h5>
+                                    <p class="text-muted" style="font-size: 0.9rem;" data-es="El Palacio y la bodega fueron originalmente el mismo complejo en el Barrio Alto. La bodega se ubica en la parte trasera del Palacio, con entrada por la Calle Baños, nº 1. Su bellísimo edificio de estilo neomudéjar fue construido en el siglo XIX para criar los vinos familiares." data-en="The Palace and the winery were originally part of the exact same complex in the Barrio Alto. The winery is located right at the back of the Palace, with its entrance at Calle Banos, No. 1. Its beautiful Neo-Mudejar style building was erected in the 19th century to age the family's private wine reserves.">
+                                        El Palacio y la bodega fueron originalmente el mismo complejo en el Barrio Alto. La bodega se ubica en la parte trasera del Palacio, con entrada por la Calle Baños, nº 1. Su bellísimo edificio de estilo neomudéjar fue construido en el siglo XIX para criar los vinos familiares.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <p class="mb-4" style="font-size: 0.95rem;" data-es="<strong>Consolidación Comercial (1948):</strong> Aunque el Duque inició la andadura agrícola en la finca Torrebreva, fueron sus descendientes, los infantes Don Alonso y Doña Beatriz de Orleans-Borbón, quienes en 1948 fundaron oficialmente la estructura mercantil actual aprovechando las soleras de alta calidad que la familia real custodiaba celosamente." data-en="<strong>Commercial Consolidation (1948):</strong> Although the Duke started the agricultural path at the Torrebreva estate, it was his descendants, the infantes Don Alonso and Dona Beatriz de Orleans-Borbon, who officially founded the current commercial structure in 1948, utilizing the high-quality soleras that the royal family jealously guarded.">
+                                <strong>Consolidación Comercial (1948):</strong> Aunque el Duque inició la andadura agrícola en la finca Torrebreva, fueron sus descendientes, los infantes Don Alonso y Doña Beatriz de Orleans-Borbón, quienes en 1948 fundaron oficialmente la estructura mercantil actual aprovechando las soleras de alta calidad que la familia real custodiaba celosamente.
+                            </p>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h5 class="mb-2" data-es="Legado Actual" data-en="Current Legacy">Legado Actual</h5>
+                                    <p class="text-muted" style="font-size: 0.9rem;" data-es="Hoy los caminos se han separado administrativamente: el Palacio funciona como el Ayuntamiento Municipal de Sanlúcar, mientras que las bodegas siguen en manos de los descendientes Orleans-Borbón, elaborando exclusivas manzanillas, palos cortados y brandis de gran prestigio a metros del consistorio." data-en="Today, their paths have separated administratively: the Palace serves as the Sanlucar Municipal Town Hall, while the wineries remain owned by the Orleans-Borbon descendants, crafting high-prestige manzanillas, palos cortados, and brandies just a few meters away from the town hall.">
+                                        Hoy los caminos se han separado administrativamente: el Palacio funciona como el Ayuntamiento Municipal de Sanlúcar, mientras que las bodegas siguen en manos de los descendientes Orleans-Borbón, elaborando exclusivas manzanillas, palos cortados y brandis de gran prestigio a metros del consistorio.
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <img src="images/interiorbodega.png" alt="Interior de la bodega Orleans-Borbón" 
+                                         class="img-fluid w-100" style="height: 180px; object-fit: cover;">
+                                </div>
+                            </div>
+                            
+                            <a href="https://bodegapropfast.netlify.app/" class="bodega-link" target="_blank">
+                                <i class="fas fa-file-alt me-2"></i><span data-es="Plan Estratégico" data-en="Strategic Plan">Plan Estratégico</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="bodega-card">
+                        <div class="bodega-img" style="background-image: url('images/foto1.png');"></div>
+                        <div class="bodega-content">
+                            <h3 class="bodega-title" data-es="Bodega de San Juan de Dios (La Guita)" data-en="San Juan de Dios Winery (La Guita)">Bodega de San Juan de Dios (La Guita)</h3>
+                            
+                            <div class="bodega-history">
+                                <h5 class="text-primary mb-2">
+                                    <i class="fas fa-landmark me-2"></i><span data-es="Herencia del Siglo XVIII y Solera Familiar" data-en="18th Century Heritage & Family Solera">Herencia del Siglo XVIII y Solera Familiar</span>
+                                </h5>
+                                <p class="text-muted" data-es="La Bodega de San Juan de Dios, conocida como 'La Guita', es un tesoro histórico del grupo Estévez. Fundada en el siglo XVIII, este emblemático recinto albergó siglos de tradición vitivinícola antes de convertirse en un referente excepcional para la crianza de vinos de Jerez y brandis de gran prestigio." data-en="The San Juan de Dios Winery, known as 'La Guita', is a historical treasure of the Estévez Group. Founded in the 18th century, this emblematic venue housed centuries of winemaking tradition before becoming an exceptional reference for aging Jerez wines and prestigious brandies.">
+                                    La Bodega de San Juan de Dios, conocida como 'La Guita', es un tesoro histórico del grupo Estévez. Fundada en el siglo XVIII, este emblemático recinto albergó siglos de tradición vitivinícola antes de convertirse en un referente excepcional para la crianza de vinos de Jerez y brandis de gran prestigio.
+                                </p>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <img src="images/foto4.png" alt="Patrimonio de la Bodega San Juan de Dios" 
+                                         class="img-fluid w-100" style="height: 180px; object-fit: cover;">
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="mb-2" data-es="Entorno Histórico Familiar" data-en="Historic Family Setting">Entorno Histórico Familiar</h5>
+                                    <p class="text-muted" style="font-size: 0.9rem;" data-es="El majestuoso complejo original destaca por la solidez de sus muros de piedra y sus techumbres elevadas, diseñadas en el siglo XVIII. Su arquitectura tradicional ha sido clave para conservar la temperatura perfecta durante generaciones." data-en="The majestic original complex stands out for the solidity of its stone walls and high ceilings, designed in the 18th century. Its traditional architecture has been key to preserving the perfect temperature across generations.">
+                                        El majestuoso complejo original destaca por la solidez de sus muros de piedra y sus techumbres elevadas, diseñadas en el siglo XVIII. Su arquitectura tradicional ha sido clave para conservar la temperatura perfecta durante generaciones.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <p class="mb-4" data-es="<strong>Microclima de Crianza Único:</strong> Los imponentes muros de piedra y la orientación arquitectónica del antiguo complejo generan un ecosistema térmico óptimo. La humedad natural del Guadalquivir penetra suavemente en las naves, dotando a los brandis y rones añejos de unos matices y una complejidad organoléptica imposibles de replicar en bodegas de construcción moderna." data-en="<strong>Unique Aging Microclimate:</strong> The ancient complex's massive stone walls and architectural orientation generate an optimal thermal ecosystem. Natural humidity from the Guadalquivir river gently penetrates the cellars, providing aged brandies and premium rums with rich nuances and an organoleptic complexity impossible to replicate in modern winery buildings.">
+                                <strong>Microclima de Crianza Único:</strong> Los imponentes muros de piedra y la orientación arquitectónica del antiguo complejo generan un ecosistema térmico óptimo. La humedad natural del Guadalquivir penetra suavemente en las naves, dotando a los brandis y rones añejos de unos matices y una complejidad organoléptica imposibles de replicar en bodegas de construcción moderna.
+                            </p>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h5 class="mb-2" data-es="Maestría y Fusión" data-en="Mastery & Fusion">Maestría y Fusión</h5>
+                                    <p class="text-muted" style="font-size: 0.9rem;" data-es="Especializados en la creación de destilados de alta gama, los maestros artesanos de este complejo fusionan los exigentes procesos de la doble destilación tradicional con el mítico sistema dinámico de criaderas y soleras. Cada bota de roble americano custodia un legado líquido de pureza extraordinaria." data-en="Specialized in crafting top-tier distillates, the master artisans of this complex merge rigorous traditional double distillation processes with the legendary dynamic system of criaderas and soleras. Every single American oak cask closely guards a liquid legacy of extraordinary purity.">
+                                        Especializados en la creación de destilados de alta gama, los maestros artesanos de este complejo fusionan los exigentes procesos de la doble destilación tradicional con el mítico sistema dinámico de criaderas y soleras. Cada bota de roble americano custodia un legado líquido de pureza extraordinaria.
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <img src="images/foto2.png" alt="Interior Histórico Bodega San Juan de Dios" 
+                                         class="img-fluid w-100" style="height: 180px; object-fit: cover;">
+                                </div>
+                            </div>
+                            
+                            <a href="https://brandypropfast.netlify.app/" class="bodega-link" target="_blank">
+                                <i class="fas fa-cogs me-2"></i><span data-es="Operación Sanlúcar 26" data-en="Operation Sanlucar 26">Operación Sanlúcar 26</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-es="Plano Monumental y de Bodegas del Casco Antiguo" data-en="Monumental & Wineries Map of the Old Town">Plano Monumental y de Bodegas del Casco Antiguo</h2>
+            <div class="map-container text-center">
+                <img src="images/planosanlucar.jpg" alt="Plano histórico y monumental del casco antiguo de Sanlúcar de Barrameda" class="img-fluid w-100 h-auto" style="max-height: 650px; object-fit: contain;">
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-es="Proceso de Elaboración" data-en="Crafting Process">Proceso de Elaboración</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="process-step">
+                        <div class="process-icon">
+                            <i class="fas fa-wine-bottle"></i>
+                        </div>
+                        <h4 data-es="Selección de Uvas" data-en="Grape Selection">Selección de Uvas</h4>
+                        <p data-es="Uvas de alta calidad de viñedos locales" data-en="High-quality grapes from local vineyards">Uvas de alta calidad de viñedos locales</p>
+                        <img src="images/botellaorleansborbon.png" alt="Botella Exclusiva Orleans-Borbón" 
+                             class="img-fluid mt-3" style="height: 150px; object-fit: contain;">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="process-step">
+                        <div class="process-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h4 data-es="Destilación" data-en="Distillation">Destilación</h4>
+                        <p data-es="Proceso artesanal de doble destilación" data-en="Artisanal double distillation process">Proceso artesanal de doble destilación</p>
+                        <img src="images/interiorbodega.png" alt="Proceso de destilación" 
+                             class="img-fluid mt-3" style="height: 150px; object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="process-step">
+                        <div class="process-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <h4 data-es="Añejamiento" data-en="Aging Process">Añejamiento</h4>
+                        <p data-es="Envejecimiento en barricas de roble americano" data-en="Aging in American oak casks">Envejecimiento en barricas de roble americano</p>
+                        <img src="images/barrilbodega.png" alt="Proceso de añejamiento en botas de roble" 
+                             class="img-fluid mt-3" style="height: 150px; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <img src="images/logopropfast.png" alt="Propfastinvest Group Ltd. Logo" class="footer-logo d-block mx-auto">
+            <p id="footerCopyright">&copy; 2026 Propfastinvest Group Ltd. Todos los derechos reservados.</p>
+            <div class="mt-3">
+                <a href="#" class="text-white mx-2"><i class="fab fa-facebook fa-lg"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-instagram fa-lg"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-twitter fa-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentLang = 'es';
+
+        function toggleLanguage() {
+            const btnText = document.getElementById('btnText');
+            const elements = document.querySelectorAll('[data-es]');
+            const footerCopyright = document.getElementById('footerCopyright');
+
+            if (currentLang === 'es') {
+                elements.forEach(el => {
+                    el.innerHTML = el.getAttribute('data-en');
+                });
+                footerCopyright.innerHTML = "&copy; 2026 Propfastinvest Group Ltd. All rights reserved.";
+                btnText.innerText = 'Español';
+                currentLang = 'en';
+                document.documentElement.lang = 'en';
+            } else {
+                elements.forEach(el => {
+                    el.innerHTML = el.getAttribute('data-es');
+                });
+                footerCopyright.innerHTML = "&copy; 2026 Propfastinvest Group Ltd. Todos los derechos reservados.";
+                btnText.innerText = 'English';
+                currentLang = 'es';
+                document.documentElement.lang = 'es';
+            }
+        }
+    </script>
+</body>
+</html>
